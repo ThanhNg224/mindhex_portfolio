@@ -30,7 +30,7 @@ const Navbar = () => {
 
   return (
     <nav className='w-full flex py-6 justify-between items-center navbar'>
-      <img src={logo} alt='MINDHEX' className='w-[124px] h-[32px]'/>
+      <img src={logo} alt='MINDHEX' className='h-[130px] w-auto object-contain'/>
       <ul className='list-none sm:flex hidden justify-end items-center flex-1'>
         {navLinks.map((nav, i) => (
           <li 
