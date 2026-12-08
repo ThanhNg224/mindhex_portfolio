@@ -1,37 +1,19 @@
-# MINDHEX - Business Website Template
+# Mindhex
 
-Modern responsive business website design made with React and Tailwind CSS.
+A bilingual landing-page template for presenting a fictional digital product studio. The page pairs responsive layouts with English and Vietnamese copy and remembers the visitor’s language choice locally.
 
-⚠️ **All names, information and assets used are fake and do not represent a real componany.** ⚠️
+## What’s in the template
 
-Live demo can be found under this [**link**](https://business-website-template.onrender.com/).
+- Hero, statistics, and service sections for websites, mobile apps, and desktop apps.
+- Testimonials, client-logo artwork, calls to action, and a shared footer.
+- An English/Vietnamese switch with browser-local preference storage.
+- A static build using React, Tailwind CSS, and Vite; no application server is required.
 
-![image](https://user-images.githubusercontent.com/72783924/222011304-859783c2-3a38-47b6-9427-d323f01d0fba.png)
+All business names, figures, and testimonials are demonstration content, not claims about a real company.
 
+## Run locally
 
-## Layout
-- Header
-- Hero section
-- Features section
-- DesktopApp section
-- Product showcase section
-- Testimonials section
-- Clients section
-- Call to action section
-- Footer
-
-## Built With
-- React.js
-- Tailwind CSS
-- Vite
-
-## Acknowledgments
-- [**Original Figma Design**](https://www.figma.com/file/bUGIPys15E78w9bs1l4tgS/MINDHEX?node-id=310%3A485&t=Jkk7MU9hZJ5HoVph-0)
-- [**JavaScript Mastery video**](https://youtu.be/_oO4Qi5aVZs)
-
-## Local development
-
-Use Node.js 20.19+ in the Node 20 line, or 22.12+.
+Use Node.js 20.19+ on Node 20, or Node.js 22.12+.
 
 ```sh
 npm ci
@@ -40,5 +22,17 @@ npm test
 npm run build
 ```
 
-The test checks that the English and Vietnamese dictionaries have matching, nonempty entries.
-The production build is written to `dist/`.
+Open the local URL printed by Vite. Use the language switch in the navigation and reload to check that the preference is remembered. The production build is written to `dist/`; `npm run preview` serves a local preview of that build.
+
+## Customize
+
+| File | Change here |
+| --- | --- |
+| [`src/App.jsx`](src/App.jsx) | Section order and page composition |
+| [Translations](src/translations/index.js) | English and Vietnamese text |
+| [Language context](src/contexts/LanguageContext.jsx) | Language selection and persistence |
+| [Translation test](test/translations.test.js) | Matching, nonempty copy across both languages |
+
+## Credits
+
+Design references retained from the original project: [Mindhex Figma concept](https://www.figma.com/file/bUGIPys15E78w9bs1l4tgS/MINDHEX?node-id=310%3A485) and [JavaScript Mastery tutorial](https://youtu.be/_oO4Qi5aVZs).
