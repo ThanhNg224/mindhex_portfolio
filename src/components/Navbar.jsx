@@ -1,75 +1,72 @@
-import React, { useState } from 'react'
-import { close, logo, menu } from '../assets'
-import { useLanguage } from '../contexts/LanguageContext'
-import { translations } from '../translations'
-import LanguageToggle from './LanguageToggle'
+import React, { useRef, useState } from 'react';
+import { close, logo, menu } from '../assets';
+import { useLanguage } from '../contexts/LanguageContext';
+import { getNavigationLinks } from '../navigation';
+import { translations } from '../translations';
+import LanguageToggle from './LanguageToggle';
 
-const Navbar = () => {
-  const [toggle, setToggle] = useState(false)
-  const { language } = useLanguage()
-  const t = translations[language]
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const trigger = useRef(null);
+  const { language } = useLanguage();
+  const copy = translations[language].nav;
+  const navLinks = getNavigationLinks(copy);
 
-  const navLinks = [
-    {
-      id: "home",
-      title: t.nav.home,
-    },
-    {
-      id: "features", 
-      title: t.nav.features,
-    },
-    {
-      id: "product",
-      title: t.nav.product,
-    },
-    {
-      id: "clients",
-      title: t.nav.clients,
-    },
-  ]
+  const handleNavigation = (event, section) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    setMenuOpen(false);
+    document.getElementById(section)?.focus({ preventScroll: true });
+  };
+
+  const renderLinks = () => navLinks.map(({ section, href, title }) => (
+    <li key={section}>
+      <a
+        className="rounded-sm px-1 py-2 text-white hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary"
+        href={href}
+        onClick={(event) => handleNavigation(event, section)}
+      >
+        {title}
+      </a>
+    </li>
+  ));
 
   return (
-    <nav className='w-full flex py-6 justify-between items-center navbar'>
-      <img src={logo} alt='MINDHEX' className='h-[130px] w-auto object-contain'/>
-      <ul className='list-none sm:flex hidden justify-end items-center flex-1'>
-        {navLinks.map((nav, i) => (
-          <li 
-            key={nav.id}
-            className={`font-poppins font-normal cursor-pointer text-[16px] ${i === navLinks.length - 1 ? 'mr-0' : 'mr-10'} text-white mr-10`}
-          >
-            <a href={`#${nav.id}`}>
-              {nav.title}
-            </a>
-          </li>        
-        ))}
+    <nav
+      aria-label={copy.navigation}
+      className="navbar relative flex w-full items-center justify-between gap-4 py-6"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          event.preventDefault();
+          setMenuOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
+      <img src={logo} alt="MINDHEX" className="h-[130px] w-auto object-contain" />
+      <ul className="hidden flex-1 list-none items-center justify-end gap-6 font-poppins sm:flex">
+        {renderLinks()}
       </ul>
-      <div className='flex items-center gap-4'>
+      <div className="flex items-center gap-4">
         <LanguageToggle />
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
-            src={toggle ? close : menu}
-            alt='menu'
-            className='w-[28px] h-[28px] object-contain'
-            onClick={() => setToggle((previous) => !previous)}
-          />
-          <div className={`${toggle ? 'flex' : 'hidden'} p-6 bg-black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] rounded-xl sidebar`}>
-            <ul className='list-none flex flex-col justify-end items-center flex-1'>
-              {navLinks.map((nav, i) => (
-                <li 
-                  key={nav.id}
-                  className={`font-poppins font-normal cursor-pointer text-[16px] ${i === navLinks.length - 1 ? 'mr-0' : 'mb-4'} text-white mr-10`}
-                >
-                  <a href={`#${nav.id}`}>
-                    {nav.title}
-                  </a>
-                </li>        
-              ))}
-            </ul>
-          </div>
-        </div>
+        <button
+          ref={trigger}
+          type="button"
+          aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary sm:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <img src={menuOpen ? close : menu} alt="" className="h-7 w-7 object-contain" />
+        </button>
       </div>
+      <ul
+        id="mobile-navigation"
+        hidden={!menuOpen}
+        className="sidebar absolute right-0 top-full z-20 min-w-[160px] list-none space-y-4 rounded-xl bg-black-gradient p-6 font-poppins sm:hidden"
+      >
+        {renderLinks()}
+      </ul>
     </nav>
-  )
+  );
 }
-
-export default Navbar

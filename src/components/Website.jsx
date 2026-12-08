@@ -9,7 +9,7 @@ const Website = () => {
   const t = translations[language]
 
   return (
-    <section id='product' className={layout.sectionReverse}>
+    <section id='product' tabIndex={-1} className={layout.sectionReverse}>
       <div className={layout.sectionImgReverse}>
         <img
           src={bill}

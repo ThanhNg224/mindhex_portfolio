@@ -51,7 +51,7 @@ const Business = () => {
   ]
 
   return (
-    <section id='features' className={layout.section}>
+    <section id='features' tabIndex={-1} className={layout.section}>
       <div className={layout.sectionInfo}>
         <h2 className={styles.heading2}>{t.business.title}<br className='sm:block hidden'/> 
         <span className='text-gradient'>{t.business.subtitle}</span>

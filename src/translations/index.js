@@ -5,7 +5,10 @@ export const translations = {
       home: "Trang chủ",
       features: "Tính năng", 
       product: "Sản phẩm",
-      clients: "Khách hàng"
+      clients: "Khách hàng",
+      navigation: "Điều hướng chính",
+      openMenu: "Mở menu điều hướng",
+      closeMenu: "Đóng menu điều hướng"
     },
     
     // Hero Section
@@ -116,7 +119,10 @@ export const translations = {
       home: "Home",
       features: "Features",
       product: "Products", 
-      clients: "Clients"
+      clients: "Clients",
+      navigation: "Primary navigation",
+      openMenu: "Open navigation menu",
+      closeMenu: "Close navigation menu"
     },
 
     // Hero Section

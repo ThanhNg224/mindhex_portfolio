@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { persistLanguage, readLanguage } from './language-preference';
 
 const LanguageContext = createContext();
 
@@ -11,28 +12,19 @@ export const useLanguage = () => {
 };
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState(() => {
-    // Get language from localStorage or default to Vietnamese
-    const savedLanguage = localStorage.getItem('language');
-    return savedLanguage || 'vi';
-  });
+  const [language, setLanguage] = useState(readLanguage);
 
-  const toggleLanguage = () => {
-    const newLanguage = language === 'vi' ? 'en' : 'vi';
-    setLanguage(newLanguage);
-    localStorage.setItem('language', newLanguage);
-  };
+  useEffect(() => {
+    document.documentElement.lang = language;
+    persistLanguage(language);
+  }, [language]);
 
   const value = {
     language,
-    toggleLanguage,
+    toggleLanguage: () => setLanguage((current) => (current === 'vi' ? 'en' : 'vi')),
     isVietnamese: language === 'vi',
-    isEnglish: language === 'en'
+    isEnglish: language === 'en',
   };
 
-  return (
-    <LanguageContext.Provider value={value}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 };
