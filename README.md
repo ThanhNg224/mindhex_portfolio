@@ -2,6 +2,10 @@
 
 A bilingual landing-page template for presenting a fictional digital product studio. The page pairs responsive layouts with English and Vietnamese copy and remembers the visitor’s language choice locally.
 
+## Preview
+
+![image](https://user-images.githubusercontent.com/72783924/222011304-859783c2-3a38-47b6-9427-d323f01d0fba.png)
+
 ## What’s in the template
 
 - Hero, statistics, and service sections for websites, mobile apps, and desktop apps.
