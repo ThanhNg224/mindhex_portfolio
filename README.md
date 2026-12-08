@@ -28,3 +28,17 @@ Live demo can be found under this [**link**](https://business-website-template.o
 ## Acknowledgments
 - [**Original Figma Design**](https://www.figma.com/file/bUGIPys15E78w9bs1l4tgS/MINDHEX?node-id=310%3A485&t=Jkk7MU9hZJ5HoVph-0)
 - [**JavaScript Mastery video**](https://youtu.be/_oO4Qi5aVZs)
+
+## Local development
+
+Use Node.js 20.19+ in the Node 20 line, or 22.12+.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+```
+
+The test checks that the English and Vietnamese dictionaries have matching, nonempty entries.
+The production build is written to `dist/`.
